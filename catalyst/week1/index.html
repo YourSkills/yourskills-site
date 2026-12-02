@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Week 1 Companion</title>
+<title>Week 1: Locate Yourself</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -113,6 +113,39 @@ th{font-family:Outfit;font-size:15px}
 footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.fan{max-height:220px}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+
+/* Circle-lesson additions */
+.path{background:#FDF3E6;color:#2A1A0E;border-radius:20px;padding:24px 20px 20px;margin:8px 0 24px}
+.pkick{font-weight:800;letter-spacing:.12em;font-size:12px;color:#E8742F}
+.psub{color:#6B5A48;font-size:15px;margin:2px 0 18px}
+.stops{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 10px}
+.stop{margin:0;text-align:center}.stop a{text-decoration:none;display:block}
+.dot{width:46px;height:46px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;color:#fff;font:800 17px Outfit,Inter,sans-serif;border:3px solid #fff;box-shadow:0 2px 6px rgba(80,50,20,.15);transition:transform .15s}
+.stop a:hover .dot{transform:scale(1.08)}
+.t-live .dot{background:#1C8A8A}.t-own .dot{background:#E8742F}.t-badge .dot{background:#F2B92A;color:#3b2a00}
+.stop b{display:block;font-size:13.5px;line-height:1.25}.stop small{display:block;font-size:12px;color:#7A6956;line-height:1.3;margin-top:2px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;font-size:13px;color:#6B5A48}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+@media(max-width:640px){.stops{grid-template-columns:1fr;gap:10px}.stop{text-align:left}.stop a{display:flex;align-items:center;gap:12px}.dot{margin:0;flex:none;width:40px;height:40px;font-size:15px}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.step{display:inline-block;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--v2);color:var(--soft);margin-bottom:12px}
+.cta{display:inline-block;text-decoration:none;background:#EF9B0F;color:#fff;font-weight:600;border-radius:12px;padding:11px 20px;min-height:44px}
+.cta:hover{background:#D98A06}.cta.green{background:#22A04B}.cta.green:hover{background:#1B8A3F}
+.act{margin-top:18px}
+.doc{display:block;text-decoration:none;background:var(--violet);color:#fff;border-radius:14px;padding:14px 18px;margin:6px 0 18px;max-width:680px}
+.doc .k{display:block;font-size:12.5px;color:#c8b8ff;font-weight:600;margin-bottom:2px}.doc b{font-family:Outfit,Inter,system-ui,sans-serif;font-size:18px;line-height:1.25}
+.doc:hover{filter:brightness(1.15)}
+.video{position:relative;padding-top:56.25%;border-radius:18px;overflow:hidden;background:#000;margin:6px 0 18px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.qs{margin:0 0 14px;padding-left:20px}.qs li{font-style:italic;margin:8px 0}
+.tick,.num{margin:0;padding-left:20px}.tick li,.num li{margin:8px 0}
+.tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tips div{background:var(--v2);border-radius:12px;padding:12px 14px;font-size:15px}
+@media(max-width:600px){.tips{grid-template-columns:1fr}}
+.callout{background:light-dark(#fff8e6,#2b2310);border-radius:14px;padding:14px 18px;margin-top:18px}
+.callout.big{padding:22px 24px}.callout p{max-width:none}
+.submit{margin-top:24px;border-color:#22A04B;border-width:2px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -122,7 +155,8 @@ footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
   <div>
     <div class="kicker">Catalyst Academy · Self Foundation</div>
     <h1>Week 1: Locate Yourself</h1>
-    <p>Your companion for this week. Explore the big ideas, test yourself, practise real situations and map your own journey, before your Peer Circle and your worksheet.</p>
+    <p>Welcome to Week 1! This is where your Academy journey begins. You don't need to have it all figured out. Come curious, take your time, and let's start together.</p>
+    <p><b style="color:#fff">This week in one sentence:</b> We’re starting with you: what drives you, how you see your community, and the values you want to lead from, and you’ll finish the week with your Self Foundation Badge.</p>
     <ul class="flow"><li>Watch</li><li>Listen</li><li>Read</li><li>Map your journey</li><li>Meet your peers</li></ul>
   </div>
   <svg class="fan" viewBox="0 0 400 320" role="img" aria-label="Many coloured paths rising from one point, standing for many stories">
@@ -139,54 +173,132 @@ footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
 </header>
 
 <nav aria-label="Sections"><div class="scroll" id="nav">
-  <a href="#map">Idea map</a><a href="#listen">Audio overview</a><a href="#scenarios">What would you do?</a><a href="#quiz">Quick quiz</a><a href="#cards">Flashcards</a><a href="#river">River of Life</a><a href="#worksheet">Worksheet bridge</a><a href="#resources">All resources</a>
+  <a href="#overview">Your week</a><a href="#watch">Watch</a><a href="#conversation">Conversation</a><a href="#read">Read</a><a href="#deepdive">Deep dive</a><a href="#river">River of Life</a><a href="#session">Sessions</a><a href="#worksheet">Worksheet</a><a href="#map">Idea map</a><a href="#listen">Audio overview</a><a href="#scenarios">What would you do?</a><a href="#quiz">Quiz</a><a href="#cards">Flashcards</a><a href="#resources">All resources</a>
 </div></nav>
 
 <main>
-<section class="band" id="map"><div class="wrap">
-  <h2>The week on one map</h2>
-  <p class="lead">Six ideas, one centre: you. Tap any idea to see what it means, the question to sit with, and where it shows up in your worksheet.</p>
-  <div class="mapgrid">
-    <div class="map" id="mapbox"><svg id="maplines" aria-hidden="true"></svg></div>
-    <div class="card panel" id="panel" aria-live="polite"></div>
+
+<!-- OVERVIEW -->
+<section class="band" id="overview"><div class="wrap">
+  <h2>Your week at a glance</h2>
+  <div class="path" aria-label="Your path through the week">
+    <div class="pkick">WEEK 1 · LOCATE YOURSELF</div>
+    <div class="psub">Your path through the week: ten stops, one badge</div>
+    <ol class="stops">
+      <li class="stop t-live"><a href="#session"><span class="dot">1</span><span><b>Kickoff session</b><small>Mon 11 Jan</small></span></a></li>
+      <li class="stop t-own"><a href="#watch"><span class="dot">2</span><span><b>Watch</b><small>~20 min</small></span></a></li>
+      <li class="stop t-own"><a href="#conversation"><span class="dot">3</span><span><b>Listen</b><small>A conversation with someone you serve · 15–20 min</small></span></a></li>
+      <li class="stop t-own"><a href="#read"><span class="dot">4</span><span><b>Read</b><small>Turning Wheels pp 6–13 · 30–40 min</small></span></a></li>
+      <li class="stop t-own"><a href="#deepdive"><span class="dot">5</span><span><b>Deep Dive</b><small>Rediscovering Co-Leadership · ~15 min</small></span></a></li>
+      <li class="stop t-own"><a href="#river"><span class="dot">6</span><span><b>River of Life</b><small>45–60 min</small></span></a></li>
+      <li class="stop t-live"><a href="#session"><span class="dot">7</span><span><b>Peer Circle</b><small>Fri 15 Jan</small></span></a></li>
+      <li class="stop t-own"><a href="#worksheet"><span class="dot">8</span><span><b>Worksheet</b><small>Final output</small></span></a></li>
+      <li class="stop t-own"><a href="#submit"><span class="dot">9</span><span><b>AI Feedback</b><small>Optional</small></span></a></li>
+      <li class="stop t-badge"><a href="#submit"><span class="dot">★</span><span><b>Submit</b><small>Self Foundation Badge</small></span></a></li>
+    </ol>
+    <div class="legend">
+      <span><i style="background:#1C8A8A"></i>Live session</span>
+      <span><i style="background:#E8742F"></i>On your own</span>
+      <span><i style="background:#F2B92A"></i>Your badge</span>
+    </div>
   </div>
-  <button class="donebtn" data-done="map">Mark the map as explored</button>
-</div></section>
 
-<section class="band" id="listen"><div class="wrap">
-  <h2>Audio overview: the week in 6 minutes</h2>
-  <p class="lead">Two hosts talk through this week's ideas and how they connect. Press play to hear a preview read by your browser's voice, or simply read along.</p>
-  <div class="row" style="margin-bottom:16px">
-    <button class="primary" id="play">▶ Play</button><button id="stop">Stop</button>
-    <span class="note" id="vnote"></span>
+  <div class="two">
+    <div class="card">
+      <h3>What you'll take away</h3>
+      <ul class="tick">
+        <li>A clearer sense of what really motivates you as a changemaker.</li>
+        <li>A fresh way of seeing your role: less "hero," more partner walking alongside your community.</li>
+        <li>A good look at the assumptions you bring, so you can show up for your community with care.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>How the week flows</h3>
+      <p>Here's how the week flows: watch, listen, read, map your journey, then meet your peers.</p>
+      <p style="margin:0">Stay with the questions, especially when your first instinct is to defend your answer or move quickly to a solution. You’ll need everything you explore this week for your final worksheet.</p>
+    </div>
   </div>
-  <div class="card script" id="script"></div>
-  <button class="donebtn" data-done="listen">I've listened</button>
 </div></section>
 
-<section class="band" id="scenarios"><div class="wrap">
-  <h2>What would you do?</h2>
-  <p class="lead">Six real-life moments. There's no score to pass. Pick what you'd honestly do first, then see how each choice lands. At the end you'll see your pattern: hero, partner or co-leader.</p>
-  <div class="scn" id="scn"></div>
-  <div class="card" id="pattern" style="margin-top:18px" hidden></div>
+<!-- WATCH -->
+<section class="band" id="watch"><div class="wrap">
+  <span class="step">Step 2 · Watch · ~20 min</span>
+  <h2>The danger of a single story</h2>
+  <p class="lead">Let's begin with a story. Chimamanda Ngozi Adichie shows how hearing only one story about a person or place can shape how we see them.</p>
+  <div class="video"><iframe src="https://embed.ted.com/talks/chimamanda_ngozi_adichie_the_danger_of_a_single_story" title="Chimamanda Ngozi Adichie: The danger of a single story" allow="autoplay; fullscreen; encrypted-media" allowfullscreen loading="lazy"></iframe></div>
+  <div class="card">
+    <h3>As you watch, think about:</h3>
+    <ul class="qs">
+      <li>What single story or assumption might I be holding about the community or issue I care about? And why does hearing many perspectives matter so much for real social impact?</li>
+      <li>How can seeing myself as the "hero" keep a single story alive, and why is top-down saviorism so risky for real social impact?</li>
+    </ul>
+    <p style="margin:0">Don’t rush to resolve what you notice during your reflection. Hold on to it and carry it into the next activity.</p>
+  </div>
+  <div class="row act"><a class="cta" href="https://catalyst-academy.circle.so/c/self-foundation/sections/1263433/lessons/4892811" target="_blank" rel="noopener">Share your reflection (R1) ↗</a><button data-done="watch">Mark as done</button></div>
 </div></section>
 
-<section class="band" id="quiz"><div class="wrap">
-  <h2>Quick quiz</h2>
-  <p class="lead">Seven questions to check the key ideas have landed. Each answer comes with a short explanation.</p>
-  <div class="card" id="qz"></div>
+<!-- CONVERSATION -->
+<section class="band" id="conversation"><div class="wrap">
+  <span class="step">Step 3 · Apply it · 15–20 min</span>
+  <h2>A conversation with someone you serve</h2>
+  <p class="lead">Now take what you've heard out into the real world, through a conversation.</p>
+  <div class="card">
+    <p><b>Task:</b> Think of one assumption, bias, or "single story" you currently hold about the community or issue you care about. Then have a short chat (15-20 minutes) with a community member or local partner and really listen to their perspective. A few things that help:</p>
+    <div class="tips">
+      <div><b>Listen deeply and don't interrupt.</b> Give them your full attention and focus on their lived experience.</div>
+      <div><b>Be curious, not a fixer.</b> You're there to learn, not to offer advice.</div>
+      <div><b>Ask open questions,</b> like: "What is most misunderstood about this challenge?"</div>
+      <div><b>If they challenge your views, take it graciously.</b> No correcting, no defending.</div>
+    </div>
+    <p style="margin:16px 0 0">Afterwards, share the most interesting thing you learned from the conversation.</p>
+  </div>
+  <div class="row act"><a class="cta" href="https://catalyst-academy.circle.so/c/self-foundation/sections/1263433/lessons/4892811" target="_blank" rel="noopener">Share your reflection (R2) ↗</a><button data-done="conversation">Mark as done</button></div>
 </div></section>
 
-<section class="band" id="cards"><div class="wrap">
-  <h2>Flashcards</h2>
-  <p class="lead">Tap a card to flip it. Swipe or use the buttons to move through the deck.</p>
-  <div class="deck" id="deck"></div>
-  <div class="row"><button id="prev">← Previous</button><button id="next">Next →</button><button data-done="cards">I know these</button></div>
+<!-- READ -->
+<section class="band" id="read"><div class="wrap">
+  <span class="step">Step 4 · Read · 30–40 min</span>
+  <h2>Turning Wheels</h2>
+  <p class="lead">Next, a practical guide to working with communities, not for them.</p>
+  <a class="doc" href="https://catalystnow.net/wp-content/uploads/2025/04/Turning-Wheels-Guidebook-16-May-2023.pdf" target="_blank" rel="noopener"><span class="k">Core reading · PDF</span><b>Turning Wheels: A Guidebook for Social Innovators ↗</b></a>
+  <p>This guide shares practical frameworks for community-led development, plus three levers you can pull to contribute: <em>facilitate, advocate or scale</em>. <b>Focus on pages 6-13.</b></p>
+  <div class="card">
+    <h3>As you read, think about:</h3>
+    <ul class="qs">
+      <li>What kind of changemaker do I want to be in relation to my community?</li>
+      <li>What does it really mean to support change that is led by the community, not imposed on it?</li>
+      <li>Which lever (facilitate, advocate or scale) feels like the best fit for how I want to contribute right now?</li>
+    </ul>
+  </div>
+  <div class="row act"><button data-done="read">Mark as done</button></div>
 </div></section>
 
+<!-- DEEP DIVE -->
+<section class="band" id="deepdive"><div class="wrap">
+  <span class="step">Step 5 · Deep dive · ~15 min</span>
+  <h2>Rediscovering co-leadership</h2>
+  <p class="lead">Ready to go a little deeper? This article by Mauricio Canedo (CESBO Founder &amp; Catalyst Now Co-chair) on Medium, explores how ancient ideas about leading together still matter today.</p>
+  <a class="doc" href="https://medium.com/catalyst-now-igniting-systems-change/rediscovering-co-leadership-ancient-wisdom-and-new-pathways-for-social-change-41b62bbbd9cb" target="_blank" rel="noopener"><span class="k">Article · Medium</span><b>Rediscovering Co-Leadership: Ancient Wisdom and New Pathways for Social Change ↗</b></a>
+  <p>This article looks at shared leadership models rooted in history, including Chacha-Warmi from the Andean regions of Peru and Bolivia, a living practice of complementary, relational leadership. As you read, think about:</p>
+  <div class="card">
+    <ul class="qs">
+      <li>How can ancient wisdom about leading together show up in modern social entrepreneurship?</li>
+      <li>How does co-leadership build lasting legitimacy and trust with a community?</li>
+    </ul>
+  </div>
+  <p style="margin-top:18px">In this short video (about 4 minutes), Mauricio shares his own reflections, including a story from his work with an indigenous community in Bolivia.</p>
+  <a class="doc" href="https://catalyst-academy.circle.so/c/self-foundation/sections/1263433/lessons/4892811" target="_blank" rel="noopener"><span class="k">Video · 3:57 · with transcript, in Circle</span><b>▶ Mauricio Canedo on co-leadership ↗</b></a>
+  <p>Read the article, watch the video, then share your own reflection in the comments below. We'd love to hear your perspective.</p>
+  <div class="row act"><a class="cta" href="https://catalyst-academy.circle.so/c/self-foundation/sections/1263433/lessons/4892811" target="_blank" rel="noopener">Share your reflection (R3) ↗</a><button data-done="deepdive">Mark as done</button></div>
+</div></section>
+
+<!-- RIVER OF LIFE -->
 <section class="band" id="river"><div class="wrap">
-  <h2>Build your River of Life</h2>
-  <p class="lead">Add the moments that shaped how you see the world: turning points, people, challenges, joys. Your river stays private in this browser. Bring it to your Peer Circle.</p>
+  <span class="step">Step 6 · Apply it · 45–60 min</span>
+  <h2>River of Life (Changemaker Journey Map)</h2>
+  <p class="lead">Turn the lens on yourself with this reflective exercise.</p>
+  <a class="doc" href="https://onbeing.org/wp-content/uploads/2019/05/on-being-river-of-life-exercise.pdf" target="_blank" rel="noopener"><span class="k">Exercise guide · PDF</span><b>River of Life (Changemaker Journey Map) ↗</b></a>
+  <p>Map out the key events, turning points, relationships and experiences that have shaped how you see the world and your path toward social change. You can draw it or write it out. You can also build it right here: add your moments below.</p>
   <div class="rgrid">
     <form class="card form" id="rform">
       <label for="rwhen">When</label><input id="rwhen" placeholder="e.g. Age 14, or 2019" maxlength="30">
@@ -199,15 +311,52 @@ footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
     <div class="river"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 C20 20 80 40 50 60 S20 90 50 100" stroke="#2ea8ff" stroke-opacity=".25" stroke-width="18" fill="none"/></svg><div class="stones" id="stones"></div></div>
   </div>
   <div class="card" style="margin-top:20px">
-    <h3>Three questions to finish your map</h3>
-    <ol><li>Which experiences have shaped my core purpose the most?</li><li>What kind of change do I feel called toward?</li><li>How does my own purpose connect to the real lives and needs of other people?</li></ol>
+    <h3>As you go, think about:</h3>
+    <ul class="qs"><li>Which experiences have shaped my core purpose the most?</li><li>What kind of change do I feel called toward?</li><li>How does my own purpose connect to the real lives and needs of other people?</li></ul>
     <div class="row"><button id="copyriver">Copy my river as text</button><span class="note" id="copynote"></span></div>
   </div>
+  <div class="callout"><b>Note:</b> This one is just for you, so there's nothing to submit. But hold on to your drawing or map, because you'll use it in this week's Peer Circle activity. Your river here stays private in this browser.</div>
 </div></section>
 
+<!-- SESSIONS -->
+<section class="band" id="session"><div class="wrap">
+  <span class="step">Live sessions · Kickoff Mon 11 Jan · Peer Circle Fri 15 Jan</span>
+  <h2>Facilitated session for the week</h2>
+  <div class="card">
+    <h3>Week 1 Facilitated session: Self, Values and Purpose</h3>
+    <p>Join this introductory session to get to know Catalyst Academy, explore the values that guide our learning community, and understand what to expect over the six weeks.</p>
+    <a class="cta" href="https://catalyst-academy.circle.so/c/sessions-and-circles/week-1-facilitated-session-self-values-and-purpose?topics=593904" target="_blank" rel="noopener">RSVP to Your Facilitated Session ↗</a>
+  </div>
+  <div class="row act"><button data-done="session">Mark as done</button></div>
+</div></section>
+
+<!-- WORKSHEET -->
 <section class="band" id="worksheet"><div class="wrap">
-  <h2>Worksheet bridge</h2>
-  <p class="lead">Everything this week feeds your final worksheet. Here's what to carry from each step.</p>
+  <span class="step">Step 8 · Final output</span>
+  <h2>Worksheet: Personal Values, Leadership and Co-Creation</h2>
+  <a class="doc" href="https://assets-v2.circle.so/cmyv8jbr3a6f6o2sklb22orc0e4k" target="_blank" rel="noopener"><span class="k">Template · .docx · 7.79 KB</span><b>Week 1 Locate Yourself Worksheet.docx ↗</b></a>
+  <p>This worksheet is your chance to reflect honestly on what motivates you, where your leadership is strong, how you relate to the community you serve, and how you can move from a "hero" mindset toward shared ownership and co-creation.</p>
+  <div class="two">
+    <div class="card">
+      <h3>Tips for filling it out</h3>
+      <ul class="tick">
+        <li><b>Be honest with yourself.</b> There are no wrong answers. This is a space for real self-awareness, especially when you're spotting biases or areas to grow.</li>
+        <li><b>Focus on relationships, not solutions.</b> Think about listening to and working with your community, rather than fixing things for them.</li>
+        <li><b>Keep your wellbeing realistic.</b> Pick a small habit you can truly keep up over the next 6 weeks.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>How to submit</h3>
+      <ol class="num">
+        <li>First, name your downloaded template: <b>FirstName_LastName_Week1</b></li>
+        <li>Fill it in with your responses.</li>
+        <li>Submit it as a Word document or PDF file.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px">What to carry from each step</h3>
+  <p class="lead">Everything this week feeds your final worksheet.</p>
   <table class="stack">
     <thead><tr><th>Step</th><th>Carry this into your worksheet</th><th>Ask yourself</th></tr></thead>
     <tbody>
@@ -220,20 +369,91 @@ footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
       <tr><td>Wellbeing</td><td>One small habit you can keep for 6 weeks</td><td>Is it small enough to do on a busy day?</td></tr>
     </tbody>
   </table>
-  <div class="card" style="margin-top:20px">
-    <h3>Before you submit</h3>
-    <p>Name your file FirstName_LastName_Week1, save it as Word or PDF, then run it through the AI Feedback Assistant. Act on the feedback, submit, and unlock your Self Foundation Badge.</p>
-    <ul class="links"><li><a href="https://assets-v2.circle.so/cmyv8jbr3a6f6o2sklb22orc0e4k" target="_blank" rel="noopener">Download the Week 1 worksheet template (.docx) ↗</a></li><li><a href="https://week1.catalyst-academy.yourskills.pro/" target="_blank" rel="noopener">Open the AI Feedback Assistant and submit ↗</a></li></ul>
+
+  <div class="card submit" id="submit">
+    <span class="step">Step 9–10 · AI feedback and submission</span>
+    <h3>AI Feedback and Final Output Submission</h3>
+    <p>Before you submit, try running your worksheet through the AI Feedback Assistant. It will give you quick suggestions for deepening your co-creation approach. And once you’ve actioned on your feedback, submit your worksheet to unlock your <b>Self Foundation Badge!</b></p>
+    <a class="cta green" href="https://week1.catalyst-academy.yourskills.pro/" target="_blank" rel="noopener">AI Feedback and Submission ↗</a>
   </div>
+  <div class="row act"><button data-done="worksheet">Mark as done</button></div>
 </div></section>
+
+<!-- PRACTICE: from the companion -->
+<section class="band" id="map"><div class="wrap">
+  <span class="step">Go deeper · optional</span>
+  <h2>The week on one map</h2>
+  <p class="lead">Six ideas, one centre: you. Tap any idea to see what it means, the question to sit with, and where it shows up in your worksheet.</p>
+  <div class="mapgrid">
+    <div class="map" id="mapbox"><svg id="maplines" aria-hidden="true"></svg></div>
+    <div class="card panel" id="panel" aria-live="polite"></div>
+  </div>
+  <button class="donebtn" data-done="map">Mark the map as explored</button>
+</div></section>
+
+<section class="band" id="listen"><div class="wrap">
+  <span class="step">Go deeper · optional</span>
+  <h2>Audio overview: the week in 6 minutes</h2>
+  <p class="lead">Two hosts talk through this week's ideas and how they connect. Press play to hear a preview read by your browser's voice, or simply read along.</p>
+  <div class="row" style="margin-bottom:16px">
+    <button class="primary" id="play">▶ Play</button><button id="stop">Stop</button>
+    <span class="note" id="vnote"></span>
+  </div>
+  <div class="card script" id="script"></div>
+  <button class="donebtn" data-done="listen">I've listened</button>
+</div></section>
+
+<section class="band" id="scenarios"><div class="wrap">
+  <span class="step">Go deeper · optional</span>
+  <h2>What would you do?</h2>
+  <p class="lead">Six real-life moments. There's no score to pass. Pick what you'd honestly do first, then see how each choice lands. At the end you'll see your pattern: hero, partner or co-leader.</p>
+  <div class="scn" id="scn"></div>
+  <div class="card" id="pattern" style="margin-top:18px" hidden></div>
+</div></section>
+
+<section class="band" id="quiz"><div class="wrap">
+  <span class="step">Go deeper · optional</span>
+  <h2>Quick quiz</h2>
+  <p class="lead">Seven questions to check the key ideas have landed. Each answer comes with a short explanation.</p>
+  <div class="card" id="qz"></div>
+</div></section>
+
+<section class="band" id="cards"><div class="wrap">
+  <span class="step">Go deeper · optional</span>
+  <h2>Flashcards</h2>
+  <p class="lead">Tap a card to flip it. Swipe or use the buttons to move through the deck.</p>
+  <div class="deck" id="deck"></div>
+  <div class="row"><button id="prev">← Previous</button><button id="next">Next →</button><button data-done="cards">I know these</button></div>
+</div></section>
+
+<!-- REFLECTIONS + RESOURCES -->
 <section class="band" id="resources"><div class="wrap">
-  <h2>All Week 1 resources</h2>
+  <div class="callout big">
+    <h3>We'd love to hear your reflections! 💭</h3>
+    <p>Share yours in a single comment in the Circle lesson, using these labels so everyone's thoughts are easy to find:</p>
+    <ol class="num"><li><em>R1: [your reflection on the first resource]</em></li><li><em>R2: [your reflection on the second resource]</em></li><li><em>R3: [your reflection on the third resource]</em></li></ol>
+    <p>Then read what others have shared and reply to a peer. We learn best from each other. There are no right answers. Just share what stood out to you 🤗</p>
+    <a class="cta" href="https://catalyst-academy.circle.so/c/self-foundation/sections/1263433/lessons/4892811" target="_blank" rel="noopener">Go to the comments ↗</a>
+  </div>
+
+  <h2 style="margin-top:36px">End of Week 1 resources</h2>
   <p class="lead">Every video, reading, file and link from this week in one place. Links open in a new tab.</p>
-  <div class="res"><a href="https://www.ted.com/talks/chimamanda_ngozi_adichie_the_danger_of_a_single_story" target="_blank" rel="noopener"><div class="card"><span class="k">Watch</span><h3>The danger of a single story ↗</h3><p>Chimamanda Ngozi Adichie, TED talk. Your R1 reflection.</p></div></a><a href="https://catalystnow.net/wp-content/uploads/2025/04/Turning-Wheels-Guidebook-16-May-2023.pdf" target="_blank" rel="noopener"><div class="card"><span class="k">Read</span><h3>Turning Wheels: A Guidebook for Social Innovators ↗</h3><p>PDF. Focus on pages 6–13 and the three levers.</p></div></a><a href="https://medium.com/catalyst-now-igniting-systems-change/rediscovering-co-leadership-ancient-wisdom-and-new-pathways-for-social-change-41b62bbbd9cb" target="_blank" rel="noopener"><div class="card"><span class="k">Deep dive</span><h3>Rediscovering Co-Leadership ↗</h3><p>Mauricio Canedo on Medium: ancient wisdom and new pathways for social change.</p></div></a><a href="https://catalyst-academy.circle.so/c/self-foundation/sections/1263433/lessons/4892811" target="_blank" rel="noopener"><div class="card"><span class="k">Deep dive</span><h3>Mauricio’s video ↗</h3><p>About 4 minutes, in the Week 1 lesson in Circle. Your R3 reflection.</p></div></a><a href="https://onbeing.org/wp-content/uploads/2019/05/on-being-river-of-life-exercise.pdf" target="_blank" rel="noopener"><div class="card"><span class="k">Apply it</span><h3>River of Life exercise ↗</h3><p>PDF guide from On Being for mapping your changemaker journey.</p></div></a><a href="https://catalyst-academy.circle.so/c/self-foundation/sections/1263433/lessons/4892811#message_2178443748" target="_blank" rel="noopener"><div class="card"><span class="k">Reflect</span><h3>Share your reflections (R1, R2, R3) ↗</h3><p>One comment in the lesson, with the labels R1, R2 and R3. Then reply to a peer.</p></div></a><a href="https://catalyst-academy.circle.so/c/sessions-and-circles/week-1-facilitated-session-self-values-and-purpose?topics=593904" target="_blank" rel="noopener"><div class="card"><span class="k">Live session</span><h3>RSVP to your Facilitated Session ↗</h3><p>Week 1: Self, Values and Purpose. Get to know the Academy and what to expect over six weeks.</p></div></a><a href="https://catalyst-academy.circle.so/c/peer-circles/peer-circle-share-and-respond" target="_blank" rel="noopener"><div class="card"><span class="k">Peer Circle</span><h3>RSVP to your Peer Circle ↗</h3><p>Book your place and bring your River of Life map.</p></div></a><a href="https://assets-v2.circle.so/cmyv8jbr3a6f6o2sklb22orc0e4k" target="_blank" rel="noopener"><div class="card"><span class="k">Final output</span><h3>Week 1 Locate Yourself Worksheet ↗</h3><p>Word template. Name it FirstName_LastName_Week1.</p></div></a><a href="https://week1.catalyst-academy.yourskills.pro/" target="_blank" rel="noopener"><div class="card"><span class="k">Final output</span><h3>AI Feedback and Submission ↗</h3><p>Get suggestions on your worksheet, act on them, then submit for your badge.</p></div></a><a href="https://assets-v2.circle.so/m1xpzbsuxw86znl711z416oed7gz" target="_blank" rel="noopener"><div class="card"><span class="k">Lesson files</span><h3>Starting-Point Reflection Worksheet ↗</h3><p>PDF attached to the lesson in Circle.</p></div></a><a href="https://catalyst-academy.circle.so/c/self-foundation/sections/1263433/lessons/4892811" target="_blank" rel="noopener"><div class="card"><span class="k">Course</span><h3>Week 1 lesson in Circle ↗</h3><p>The full lesson page, with comments and files.</p></div></a></div>
+  <div class="res">
+    <a href="https://www.ted.com/talks/chimamanda_ngozi_adichie_the_danger_of_a_single_story" target="_blank" rel="noopener"><div class="card"><span class="k">Watch</span><h3>The danger of a single story ↗</h3><p>Chimamanda Ngozi Adichie, TED talk. Your R1 reflection.</p></div></a>
+    <a href="https://catalystnow.net/wp-content/uploads/2025/04/Turning-Wheels-Guidebook-16-May-2023.pdf" target="_blank" rel="noopener"><div class="card"><span class="k">Read</span><h3>Turning Wheels: A Guidebook for Social Innovators ↗</h3><p>PDF. Focus on pages 6–13 and the three levers.</p></div></a>
+    <a href="https://medium.com/catalyst-now-igniting-systems-change/rediscovering-co-leadership-ancient-wisdom-and-new-pathways-for-social-change-41b62bbbd9cb" target="_blank" rel="noopener"><div class="card"><span class="k">Deep dive</span><h3>Rediscovering Co-Leadership ↗</h3><p>Mauricio Canedo on Medium: ancient wisdom and new pathways for social change.</p></div></a>
+    <a href="https://catalyst-academy.circle.so/c/self-foundation/sections/1263433/lessons/4892811" target="_blank" rel="noopener"><div class="card"><span class="k">Deep dive</span><h3>Mauricio’s video ↗</h3><p>About 4 minutes, in the Week 1 lesson in Circle. Your R3 reflection.</p></div></a>
+    <a href="https://onbeing.org/wp-content/uploads/2019/05/on-being-river-of-life-exercise.pdf" target="_blank" rel="noopener"><div class="card"><span class="k">Apply it</span><h3>River of Life exercise ↗</h3><p>PDF guide from On Being for mapping your changemaker journey.</p></div></a>
+    <a href="https://catalyst-academy.circle.so/c/sessions-and-circles/week-1-facilitated-session-self-values-and-purpose?topics=593904" target="_blank" rel="noopener"><div class="card"><span class="k">Live session</span><h3>RSVP to your Facilitated Session ↗</h3><p>Week 1: Self, Values and Purpose.</p></div></a>
+    <a href="https://catalyst-academy.circle.so/c/peer-circles/peer-circle-share-and-respond" target="_blank" rel="noopener"><div class="card"><span class="k">Peer Circle</span><h3>RSVP to your Peer Circle ↗</h3><p>Book your place and bring your River of Life map.</p></div></a>
+    <a href="https://assets-v2.circle.so/cmyv8jbr3a6f6o2sklb22orc0e4k" target="_blank" rel="noopener"><div class="card"><span class="k">Final output</span><h3>Week 1 Locate Yourself Worksheet ↗</h3><p>Word template. Name it FirstName_LastName_Week1.</p></div></a>
+    <a href="https://week1.catalyst-academy.yourskills.pro/" target="_blank" rel="noopener"><div class="card"><span class="k">Final output</span><h3>AI Feedback and Submission ↗</h3><p>Get suggestions on your worksheet, act on them, then submit for your badge.</p></div></a>
+    <a href="https://catalyst-academy.circle.so/c/self-foundation/sections/1263433/lessons/4892811" target="_blank" rel="noopener"><div class="card"><span class="k">Course</span><h3>Week 1 lesson in Circle ↗</h3><p>The full lesson page, with comments and files.</p></div></a>
+  </div>
 </div></section>
 </main>
 
-<footer>A learning companion to Catalyst Academy Week 1. Your progress and River of Life are kept only in this browser. The audio preview uses your device's built-in voice.</footer>
+<footer>Catalyst Academy · Week 1: Locate Yourself. Your progress and River of Life are kept only in this browser. The audio preview uses your device's built-in voice.</footer>
 
 <script>
 {
@@ -246,6 +466,7 @@ const paintNav=()=>document.querySelectorAll('#nav a').forEach(a=>a.classList.to
 const mark=k=>{done.add(k);store.set('done',[...done]);paintNav()};
 document.querySelectorAll('[data-done]').forEach(b=>b.addEventListener('click',()=>{mark(b.dataset.done);b.textContent='Done ✓'}));
 paintNav();
+document.querySelectorAll('[data-done]').forEach(b=>{if(done.has(b.dataset.done))b.textContent='Done ✓'});
 
 /* idea map */
 const nodes=[
