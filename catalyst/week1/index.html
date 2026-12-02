@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Week 1: Locate Yourself</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --ink:#191B1F; --muted:#545861; --line:#E4E7EB; --soft:#F7F8FA;
+  --purple:#2D0B4E; --purple-h:#45156F;
+  --orange:#EF9B0F; --orange-h:#D98A06;
+  --green:#22A04B; --green-h:#1B8A3F;
+  --cream:#FDF3E6; --teal:#1C8A8A; --path-orange:#E8742F; --gold:#F2B92A;
+  --note:#FFF8E6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
+.topbar .crumb{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .prog{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+.bar{flex:1;height:6px;border-radius:99px;background:#EDEFF2;overflow:hidden;max-width:220px;margin-left:auto}
+.bar i{display:block;height:100%;width:0;background:var(--purple);transition:width .3s}
+.count{font-size:13px;color:var(--muted);white-space:nowrap}
+.complete{background:var(--purple);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.complete.done{background:var(--green)}
+main{max-width:784px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:34px;line-height:1.2;margin:8px 0 18px;letter-spacing:-.01em}
+h2{font-size:22px;line-height:1.3;margin:0 0 10px}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:24px}
+li{margin:0 0 10px}
+.u{text-decoration:underline;text-underline-offset:3px}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+section{scroll-margin-top:70px}
+.path{background:var(--cream);border-radius:14px;padding:26px 20px 22px;margin:6px 0 26px}
+.path .kick{font-weight:800;letter-spacing:.14em;font-size:12px;color:var(--path-orange)}
+.path .title{font-size:28px;font-weight:800;line-height:1.15;margin:2px 0;color:#2A1A0E}
+.path .sub{color:#6B5A48;font-size:15px;margin-bottom:18px}
+.stops{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px 10px}
+.stop{margin:0;text-align:center;position:relative}
+.stop a{text-decoration:none;display:block}
+.dot{position:relative;width:46px;height:46px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;border:3px solid #fff;box-shadow:0 2px 6px rgba(80,50,20,.15);transition:transform .15s}
+.stop a:hover .dot{transform:scale(1.08)}
+.t-live .dot{background:var(--teal)}
+.t-own .dot{background:var(--path-orange)}
+.t-badge .dot{background:var(--gold);color:#3b2a00}
+.stop.done .dot{opacity:.55}
+.stop.done .dot::after{content:"✓";position:absolute;font-size:11px;top:-6px;right:-6px;background:var(--green);color:#fff;border-radius:50%;width:18px;height:18px;display:grid;place-items:center;border:2px solid var(--cream)}
+.stop b{display:block;font-size:13.5px;line-height:1.25;color:#2A1A0E}
+.stop small{display:block;font-size:12px;color:#7A6956;line-height:1.3;margin-top:2px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px;font-size:13px;color:#6B5A48}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+@media (max-width:640px){
+  .stops{grid-template-columns:1fr;gap:10px}
+  .stop{text-align:left}
+  .stop a{display:flex;align-items:center;gap:12px}
+  .dot{margin:0;flex:none;width:40px;height:40px;font-size:15px}
+  h1{font-size:28px}
+  .topbar .crumb{display:none}
+}
+.btnrow{text-align:center;margin:22px 0 6px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:15px;border-radius:8px;padding:10px 18px;transition:background .15s;cursor:pointer;border:0;font-family:inherit}
+.btn-orange{background:var(--orange);color:#fff;min-width:min(350px,100%)}
+.btn-orange:hover{background:var(--orange-h)}
+.btn-purple{background:var(--purple);color:#fff}
+.btn-purple:hover{background:var(--purple-h)}
+.btn-green{background:var(--green);color:#fff;min-width:min(350px,100%)}
+.btn-green:hover{background:var(--green-h)}
+.btn-link{margin:4px 0 18px}
+.video{position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#000;margin:6px 0 18px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcard{display:flex;gap:14px;align-items:center;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:14px 16px;margin:4px 0 18px;text-decoration:none}
+.vcard .play{flex:none;width:44px;height:44px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font-size:16px}
+.vcard b{display:block;font-size:15px}
+.vcard small{color:var(--muted);font-size:13.5px}
+.file{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px 16px;max-width:500px;margin:8px 0 22px;text-decoration:none}
+.file svg{flex:none}
+.file b{display:block;font-size:15px}
+.file small{color:var(--muted);font-size:12.5px}
+.note{background:var(--note);border-radius:10px;padding:14px 16px;font-size:15.5px;margin:14px 0}
+.mark{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mark button{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font:500 13.5px Inter,sans-serif;color:var(--muted);cursor:pointer}
+.mark button[aria-pressed="true"]{background:#E9F7EE;border-color:#BFE6CC;color:#16743A}
+footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:40px}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="in">
+  <div class="crumb">Self Foundation</div>
+  <div class="prog"><div class="bar"><i id="barFill"></i></div><span class="count" id="count">0 of 9 done</span></div>
+  <button class="complete" id="completeBtn" type="button">Complete lesson</button>
+</div></div>
+
+<main>
+<h1>Week 1: Locate Yourself</h1>
+
+<p>Welcome to Week 1! This is where your Academy journey begins. You don't need to have it all figured out. Come curious, take your time, and let's start together.</p>
+
+<h3>This Week in One Sentence</h3>
+<p>We’re starting with you: what drives you, how you see your community, and the values you want to lead from, and you’ll finish the week with your Self Foundation Badge.</p>
+
+<div class="path" aria-label="Your path through the week">
+  <div class="kick">WEEK 1</div>
+  <div class="title">Locate Yourself</div>
+  <div class="sub">Your path through the week: ten stops, one badge</div>
+  <ol class="stops">
+    <li class="stop t-live" data-s="kickoff"><a href="#session"><span class="dot">1</span><span><b>Kickoff session</b><small>Mon 11 Jan</small></span></a></li>
+    <li class="stop t-own" data-s="watch"><a href="#watch"><span class="dot">2</span><span><b>Watch</b><small>~20 min</small></span></a></li>
+    <li class="stop t-own" data-s="listen"><a href="#listen"><span class="dot">3</span><span><b>Listen</b><small>A conversation with someone you serve · 15–20 min</small></span></a></li>
+    <li class="stop t-own" data-s="read"><a href="#read"><span class="dot">4</span><span><b>Read</b><small>Turning Wheels pp 6–13 · 30–40 min</small></span></a></li>
+    <li class="stop t-own" data-s="deep"><a href="#deep"><span class="dot">5</span><span><b>Deep Dive</b><small>Rediscovering Co-Leadership · ~15 min</small></span></a></li>
+    <li class="stop t-own" data-s="river"><a href="#river"><span class="dot">6</span><span><b>River of Life</b><small>45–60 min</small></span></a></li>
+    <li class="stop t-live" data-s="circle"><a href="#session"><span class="dot">7</span><span><b>Peer Circle</b><small>Fri 15 Jan</small></span></a></li>
+    <li class="stop t-own" data-s="worksheet"><a href="#worksheet"><span class="dot">8</span><span><b>Worksheet</b><small>Final output</small></span></a></li>
+    <li class="stop t-own" data-s="ai"><a href="#submit"><span class="dot">9</span><span><b>AI Feedback</b><small>Optional</small></span></a></li>
+    <li class="stop t-badge" data-s="submit"><a href="#submit"><span class="dot">★</span><span><b>Submit</b><small>Self Foundation Badge</small></span></a></li>
+  </ol>
+  <div class="legend">
+    <span><i style="background:var(--teal)"></i>Live session</span>
+    <span><i style="background:var(--path-orange)"></i>On your own</span>
+    <span><i style="background:var(--gold)"></i>Your badge</span>
+  </div>
+</div>
+
+<h3>What You'll Take Away</h3>
+<ul>
+  <li>A clearer sense of what really motivates you as a changemaker.</li>
+  <li>A fresh way of seeing your role: less "hero," more partner walking alongside your community.</li>
+  <li>A good look at the assumptions you bring, so you can show up for your community with care.</li>
+</ul>
+
+<p>Here's how the week flows: watch, listen, read, map your journey, then meet your peers.</p>
+<p>Stay with the questions, especially when your first instinct is to defend your answer or move quickly to a solution. You’ll need everything you explore this week for your final worksheet.</p>
+
+<hr>
+
+<section id="watch">
+  <p>Let's begin with a story. Chimamanda Ngozi Adichie shows how hearing only one story about a person or place can shape how we see them.</p>
+  <div class="video"><iframe src="https://embed.ted.com/talks/chimamanda_ngozi_adichie_the_danger_of_a_single_story" title="Chimamanda Ngozi Adichie: The danger of a single story" allow="autoplay; fullscreen; encrypted-media" allowfullscreen loading="lazy"></iframe></div>
+  <p>As you watch, think about:</p>
+  <ul>
+    <li><em>What single story or assumption might I be holding about the community or issue I care about? And why does hearing many perspectives matter so much for real social impact?</em></li>
+    <li><em>How can seeing myself as the "hero" keep a single story alive, and why is top-down saviorism so risky for real social impact?</em></li>
+  </ul>
+  <p>Don’t rush to resolve what you notice during your reflection. Hold on to it and carry it into the next activity.</p>
+  <div class="btnrow"><a class="btn btn-orange" data-link="comments" target="_blank" rel="noopener">Share your reflection (R1)</a></div>
+  <div class="mark"><button type="button" data-done="watch" aria-pressed="false">Mark as done</button></div>
+</section>
+
+<hr>
+
+<section id="listen">
+  <h2>Apply It</h2>
+  <p>Now take what you've heard out into the real world, through a conversation.</p>
+  <p><b>Task:</b> Think of one assumption, bias, or "single story" you currently hold about the community or issue you care about. Then have a short chat (15-20 minutes) with a community member or local partner and really listen to their perspective. A few things that help:</p>
+  <ul>
+    <li>Listen deeply and don't interrupt. Give them your full attention and focus on their lived experience.</li>
+    <li>Be curious, not a fixer. You're there to learn, not to offer advice.</li>
+    <li>Ask open questions, like: "What is most misunderstood about this challenge?"</li>
+    <li>If they challenge your views, take it graciously. No correcting, no defending.</li>
+  </ul>
+  <p>Afterwards, share the most interesting thing you learned from the conversation.</p>
+  <div class="btnrow"><a class="btn btn-orange" data-link="comments" target="_blank" rel="noopener">Share your reflection (R2)</a></div>
+  <div class="mark"><button type="button" data-done="listen" aria-pressed="false">Mark as done</button></div>
+</section>
+
+<hr>
+
+<section id="read">
+  <h2 class="u">Read</h2>
+  <p>Next, a practical guide to working with communities, not for them.</p>
+  <p><b>Core Reading:</b></p>
+  <div class="btn-link"><a class="btn btn-purple" href="https://catalystnow.net/wp-content/uploads/2025/04/Turning-Wheels-Guidebook-16-May-2023.pdf" target="_blank" rel="noopener">Turning Wheels: A Guidebook for Social Innovators</a></div>
+  <p>This guide shares practical frameworks for community-led development, plus three levers you can pull to contribute: <em>facilitate, advocate or scale</em>. <b>Focus on pages 6-13.</b></p>
+  <p>As you read, think about:</p>
+  <ul>
+    <li><em>What kind of changemaker do I want to be in relation to my community?</em></li>
+    <li><em>What does it really mean to support change that is led by the community, not imposed on it?</em></li>
+    <li><em>Which lever (facilitate, advocate or scale) feels like the best fit for how I want to contribute right now?</em></li>
+  </ul>
+  <div class="mark"><button type="button" data-done="read" aria-pressed="false">Mark as done</button></div>
+</section>
+
+<hr>
+
+<section id="deep">
+  <h2>Deep Dive</h2>
+  <p><em>Ready to go a little deeper? This article by</em> Mauricio Canedo (CESBO Founder &amp; Catalyst Now Co-chair) on Medium, <em>explores how ancient ideas about leading together still matter today.</em></p>
+  <div class="btn-link"><a class="btn btn-purple" href="https://medium.com/catalyst-now-igniting-systems-change/rediscovering-co-leadership-ancient-wisdom-and-new-pathways-for-social-change-41b62bbbd9cb" target="_blank" rel="noopener">Rediscovering Co-Leadership: Ancient Wisdom and New Pathways for Social Change</a></div>
+  <p>This article looks at shared leadership models rooted in history, including Chacha-Warmi from the Andean regions of Peru and Bolivia, a living practice of complementary, relational leadership. As you read, think about:</p>
+  <ul>
+    <li><em>How can ancient wisdom about leading together show up in modern social entrepreneurship?</em></li>
+    <li><em>How does co-leadership build lasting legitimacy and trust with a community?</em></li>
+  </ul>
+  <p>In this short video (about 4 minutes), Mauricio shares his own reflections, including a story from his work with an indigenous community in Bolivia.</p>
+  <a class="vcard" data-link="mauricioVideo" target="_blank" rel="noopener">
+    <span class="play">▶</span>
+    <span><b>Mauricio Canedo on co-leadership</b><small>Video · 3:57 · with transcript</small></span>
+  </a>
+  <p>Read the article, watch the video, then share your own reflection in the comments below. We'd love to hear your perspective.</p>
+  <div class="btnrow"><a class="btn btn-orange" data-link="comments" target="_blank" rel="noopener">Share your reflection (R3)</a></div>
+  <div class="mark"><button type="button" data-done="deep" aria-pressed="false">Mark as done</button></div>
+</section>
+
+<hr>
+
+<section id="river">
+  <h2>Apply It</h2>
+  <p>Turn the lens on yourself with this reflective exercise.</p>
+  <div class="btn-link"><a class="btn btn-purple" href="https://onbeing.org/wp-content/uploads/2019/05/on-being-river-of-life-exercise.pdf" target="_blank" rel="noopener">River of Life (Changemaker Journey Map)</a></div>
+  <p>Map out the key events, turning points, relationships and experiences that have shaped how you see the world and your path toward social change. You can draw it or write it out. As you go, think about:</p>
+  <ul>
+    <li><em>Which experiences have shaped my core purpose the most?</em></li>
+    <li><em>What kind of change do I feel called toward?</em></li>
+    <li><em>How does my own purpose connect to the real lives and needs of other people?</em></li>
+  </ul>
+  <div class="note"><b>Note:</b> This one is just for you, so there's nothing to submit. But hold on to your drawing or map, because you'll use it in this week's Peer Circle activity.</div>
+  <div class="mark"><button type="button" data-done="river" aria-pressed="false">Mark as done</button></div>
+</section>
+
+<hr>
+
+<section id="session">
+  <h3 style="margin-top:0">Facilitated Session for the Week:</h3>
+  <p>Session: Week 1 Facilitated session: Self, Values and Purpose</p>
+  <p>Join this introductory session to get to know Catalyst Academy, explore the values that guide our learning community, and understand what to expect over the six weeks.</p>
+  <div class="btnrow"><a class="btn btn-orange" style="min-width:0" href="https://catalyst-academy.circle.so/c/sessions-and-circles/week-1-facilitated-session-self-values-and-purpose?topics=593904" target="_blank" rel="noopener">RSVP to Your Facilitated Session</a></div>
+  <div class="mark">
+    <button type="button" data-done="kickoff" aria-pressed="false">Kickoff attended</button>
+    <button type="button" data-done="circle" aria-pressed="false">Peer Circle attended</button>
+  </div>
+</section>
+
+<hr>
+
+<section id="worksheet">
+  <h2>Worksheet (Final Output)</h2>
+  <h3 style="margin-top:6px">Final Output: Personal Values, Leadership and Co-Creation Worksheet</h3>
+  <a class="file" data-link="worksheet" target="_blank" rel="noopener">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#545861" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+    <span><b>Week 1 Locate Yourself Worksheet.docx</b><small>7.79 KB</small></span>
+  </a>
+  <p>This worksheet is your chance to reflect honestly on what motivates you, where your leadership is strong, how you relate to the community you serve, and how you can move from a "hero" mindset toward shared ownership and co-creation.</p>
+  <p>Tips for Filling It Out:</p>
+  <ul>
+    <li><b>Be honest with yourself.</b> There are no wrong answers. This is a space for real self-awareness, especially when you're spotting biases or areas to grow.</li>
+    <li><b>Focus on relationships, not solutions.</b> Think about listening to and working with your community, rather than fixing things for them.</li>
+    <li><b>Keep your wellbeing realistic.</b> Pick a small habit you can truly keep up over the next 6 weeks.</li>
+  </ul>
+  <ul>
+    <li>First, name your downloaded template: <b>FirstName_LastName_Week1</b></li>
+    <li>Fill it in with your responses.</li>
+    <li>Submit it as a Word document or PDF file.</li>
+  </ul>
+  <div class="mark"><button type="button" data-done="worksheet" aria-pressed="false">Mark as done</button></div>
+</section>
+
+<section id="submit">
+  <h3>AI Feedback and Final Output Submission:</h3>
+  <p>Before you submit, try running your worksheet through the AI Feedback Assistant. It will give you quick suggestions for deepening your co-creation approach. And once you’ve actioned on your feedback, submit your worksheet to unlock your <b>Self Foundation Badge!</b></p>
+  <div class="btnrow"><a class="btn btn-green" data-link="submit" target="_blank" rel="noopener">AI Feedback and Submission</a></div>
+  <div class="mark">
+    <button type="button" data-done="ai" aria-pressed="false">Feedback received</button>
+    <button type="button" data-done="submit" aria-pressed="false">Worksheet submitted</button>
+  </div>
+</section>
+
+<hr>
+<p><em>End of Week 1 Resources</em></p>
+<hr>
+
+<div class="note">
+  <b>We'd love to hear your reflections! 💭</b><br>
+  Share yours in a single comment, using these labels so everyone's thoughts are easy to find:
+  <ol style="margin:8px 0">
+    <li><em>R1: [your reflection on the first resource]</em></li>
+    <li><em>R2: [your reflection on the second resource]</em></li>
+    <li><em>R3: [your reflection on the third resource]</em></li>
+  </ol>
+  Then read what others have shared and reply to a peer. We learn best from each other. There are no right answers. Just share what stood out to you 🤗
+  <div class="btnrow" style="margin-top:14px"><a class="btn btn-orange" data-link="comments" target="_blank" rel="noopener">Go to the comments</a></div>
+</div>
+
+<footer>Catalyst Academy · Self Foundation</footer>
+</main>
+
+<script>
+/* ===== Links: edit here ===== */
+var LESSON = "https://catalyst-academy.circle.so/c/self-foundation/sections/1263433/lessons/4892811";
+var LINKS = {
+  comments: LESSON,        // R1/R2/R3 go into the Circle lesson comments
+  mauricioVideo: LESSON,   // Circle-hosted video (3:57)
+  worksheet: LESSON,       // .docx is attached in Circle
+  submit: "https://week1.catalyst-academy.yourskills.pro"
+};
+document.querySelectorAll('[data-link]').forEach(function(a){ var u = LINKS[a.dataset.link]; if (u) a.href = u; });
+
+/* ===== Progress (saved in this browser only) ===== */
+var KEY = "ca-course-week1-v2";
+var ALL = ["kickoff","watch","listen","read","deep","river","circle","worksheet","ai","submit"];
+var COUNTED = ALL.filter(function(k){ return k !== "ai"; }); // AI feedback is optional
+var state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function render(){
+  var n = COUNTED.filter(function(k){ return state[k]; }).length;
+  document.getElementById("count").textContent = n + " of " + COUNTED.length + " done";
+  document.getElementById("barFill").style.width = (n / COUNTED.length * 100) + "%";
+  document.querySelectorAll("[data-done]").forEach(function(b){
+    var on = !!state[b.dataset.done];
+    if (!b.dataset.label) b.dataset.label = b.textContent;
+    b.setAttribute("aria-pressed", on);
+    b.textContent = on ? "✓ " + (b.dataset.label === "Mark as done" ? "Done" : b.dataset.label) : b.dataset.label;
+  });
+  document.querySelectorAll(".stop").forEach(function(s){ s.classList.toggle("done", !!state[s.dataset.s]); });
+  var c = document.getElementById("completeBtn"), all = n === COUNTED.length;
+  c.classList.toggle("done", all);
+  c.textContent = all ? "✓ Week complete" : "Complete lesson";
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-done]");
+  if (b) { state[b.dataset.done] = !state[b.dataset.done]; save(); render(); }
+});
+document.getElementById("completeBtn").addEventListener("click", function(){
+  var all = COUNTED.every(function(k){ return state[k]; });
+  COUNTED.forEach(function(k){ state[k] = !all; }); save(); render();
+});
+render();
+</script>
+</body>
+</html>
