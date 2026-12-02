@@ -137,7 +137,7 @@ footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
 .doc .k{display:block;font-size:12.5px;color:#c8b8ff;font-weight:600;margin-bottom:2px}.doc b{font-family:Outfit,Inter,system-ui,sans-serif;font-size:18px;line-height:1.25}
 .doc:hover{filter:brightness(1.15)}
 .video{position:relative;padding-top:56.25%;border-radius:18px;overflow:hidden;background:#000;margin:6px 0 18px}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .qs{margin:0 0 14px;padding-left:20px}.qs li{font-style:italic;margin:8px 0}
 .tick,.num{margin:0;padding-left:20px}.tick li,.num li{margin:8px 0}
 .tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -287,7 +287,8 @@ footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
     </ul>
   </div>
   <p style="margin-top:18px">In this short video (about 4 minutes), Mauricio shares his own reflections, including a story from his work with an indigenous community in Bolivia.</p>
-  <a class="doc" href="https://catalyst-academy.circle.so/c/self-foundation/sections/1263433/lessons/4892811" target="_blank" rel="noopener"><span class="k">Video · 3:57 · with transcript, in Circle</span><b>▶ Mauricio Canedo on co-leadership ↗</b></a>
+  <div class="video native" id="mauricio-video"><video controls preload="metadata" playsinline poster="mauricio-canedo.jpg" aria-label="Mauricio Canedo reflects on his article about co-leadership"><source src="mauricio-canedo.mp4" type="video/mp4">Your browser can’t play this video. <a href="mauricio-canedo.mp4">Download it here</a>.</video></div>
+  <p class="note" style="margin-top:-8px">Mauricio Canedo on his article · about 4 minutes. The transcript is in the <a href="https://catalyst-academy.circle.so/c/self-foundation/sections/1263433/lessons/4892811" target="_blank" rel="noopener">Week 1 lesson in Circle ↗</a></p>
   <p>Read the article, watch the video, then share your own reflection in the comments below. We'd love to hear your perspective.</p>
   <div class="row act"><a class="cta" href="https://catalyst-academy.circle.so/c/self-foundation/sections/1263433/lessons/4892811" target="_blank" rel="noopener">Share your reflection (R3) ↗</a><button data-done="deepdive">Mark as done</button></div>
 </div></section>
@@ -442,7 +443,7 @@ footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
     <a href="https://www.ted.com/talks/chimamanda_ngozi_adichie_the_danger_of_a_single_story" target="_blank" rel="noopener"><div class="card"><span class="k">Watch</span><h3>The danger of a single story ↗</h3><p>Chimamanda Ngozi Adichie, TED talk. Your R1 reflection.</p></div></a>
     <a href="https://catalystnow.net/wp-content/uploads/2025/04/Turning-Wheels-Guidebook-16-May-2023.pdf" target="_blank" rel="noopener"><div class="card"><span class="k">Read</span><h3>Turning Wheels: A Guidebook for Social Innovators ↗</h3><p>PDF. Focus on pages 6–13 and the three levers.</p></div></a>
     <a href="https://medium.com/catalyst-now-igniting-systems-change/rediscovering-co-leadership-ancient-wisdom-and-new-pathways-for-social-change-41b62bbbd9cb" target="_blank" rel="noopener"><div class="card"><span class="k">Deep dive</span><h3>Rediscovering Co-Leadership ↗</h3><p>Mauricio Canedo on Medium: ancient wisdom and new pathways for social change.</p></div></a>
-    <a href="https://catalyst-academy.circle.so/c/self-foundation/sections/1263433/lessons/4892811" target="_blank" rel="noopener"><div class="card"><span class="k">Deep dive</span><h3>Mauricio’s video ↗</h3><p>About 4 minutes, in the Week 1 lesson in Circle. Your R3 reflection.</p></div></a>
+    <a href="#mauricio-video"><div class="card"><span class="k">Deep dive</span><h3>Mauricio’s video</h3><p>About 4 minutes, right on this page. Your R3 reflection.</p></div></a>
     <a href="https://onbeing.org/wp-content/uploads/2019/05/on-being-river-of-life-exercise.pdf" target="_blank" rel="noopener"><div class="card"><span class="k">Apply it</span><h3>River of Life exercise ↗</h3><p>PDF guide from On Being for mapping your changemaker journey.</p></div></a>
     <a href="https://catalyst-academy.circle.so/c/sessions-and-circles/week-1-facilitated-session-self-values-and-purpose?topics=593904" target="_blank" rel="noopener"><div class="card"><span class="k">Live session</span><h3>RSVP to your Facilitated Session ↗</h3><p>Week 1: Self, Values and Purpose.</p></div></a>
     <a href="https://catalyst-academy.circle.so/c/peer-circles/peer-circle-share-and-respond" target="_blank" rel="noopener"><div class="card"><span class="k">Peer Circle</span><h3>RSVP to your Peer Circle ↗</h3><p>Book your place and bring your River of Life map.</p></div></a>
@@ -485,7 +486,7 @@ const nodes=[
  {id:'levers',links:[['Read: Turning Wheels guidebook (PDF), pages 6\u201313','https://catalystnow.net/wp-content/uploads/2025/04/Turning-Wheels-Guidebook-16-May-2023.pdf']],x:90,y:62,label:'Three levers',c:'#2ea8ff',tag:'Read',
   text:'Turning Wheels offers practical frameworks for community-led development and three levers you can pull to contribute: facilitate, advocate or scale. Read pages 6–13.',
   q:'Which lever feels like the best fit for how I want to contribute right now?',w:'Your role as a changemaker'},
- {id:'co',links:[['Read: Rediscovering Co-Leadership (Medium)','https://medium.com/catalyst-now-igniting-systems-change/rediscovering-co-leadership-ancient-wisdom-and-new-pathways-for-social-change-41b62bbbd9cb'],['Watch Mauricio\u2019s video and share your reflection (R3) in Circle','https://catalyst-academy.circle.so/c/self-foundation/sections/1263433/lessons/4892811#message_2178443748']],x:30,y:90,label:'Co-leadership',c:'#9b6bff',tag:'Deep dive',
+ {id:'co',links:[['Read: Rediscovering Co-Leadership (Medium)','https://medium.com/catalyst-now-igniting-systems-change/rediscovering-co-leadership-ancient-wisdom-and-new-pathways-for-social-change-41b62bbbd9cb'],['Watch Mauricio\u2019s video','#mauricio-video'],['Share your reflection (R3) in Circle','https://catalyst-academy.circle.so/c/self-foundation/sections/1263433/lessons/4892811#message_2178443748']],x:30,y:90,label:'Co-leadership',c:'#9b6bff',tag:'Deep dive',
   text:'Mauricio Canedo looks at shared leadership rooted in history, including Chacha-Warmi from the Andean regions of Peru and Bolivia: a living practice of complementary, relational leadership. Shared leadership builds legitimacy and trust.',
   q:'How could I share leadership with the people closest to the issue?',w:'Co-creation approach'},
  {id:'river',links:[['River of Life exercise (PDF, On Being)','https://onbeing.org/wp-content/uploads/2019/05/on-being-river-of-life-exercise.pdf'],['RSVP to your Peer Circle','https://catalyst-academy.circle.so/c/peer-circles/peer-circle-share-and-respond']],x:70,y:90,label:'Your River of Life',c:'#f5d000',tag:'Apply it',
@@ -498,7 +499,7 @@ lines.innerHTML=nodes.filter(n=>!n.core).map(n=>`<line x1="50" y1="50" x2="${n.x
 box.insertAdjacentHTML('beforeend',nodes.map(n=>`<button class="node${n.core?' core':''}" data-id="${n.id}" style="left:${n.x}%;top:${n.y}%;${n.core?'':'color:'+n.c}" aria-pressed="false">${n.core?'':'● '}${n.core?n.label:`<span style="color:var(--ink)">${n.label}</span>`}</button>`).join(''));
 const show=id=>{const n=nodes.find(x=>x.id===id);
   box.querySelectorAll('.node').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
-  $('#panel').innerHTML=`<span class="tag">${n.tag}</span><h3>${n.label}</h3><p>${n.text}</p><div class="q"><b>Sit with this:</b> ${n.q}</div><p class="note">In your worksheet: ${n.w}</p>${n.links?`<ul class="links">${n.links.map(l=>`<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a></li>`).join('')}</ul>`:''}`};
+  $('#panel').innerHTML=`<span class="tag">${n.tag}</span><h3>${n.label}</h3><p>${n.text}</p><div class="q"><b>Sit with this:</b> ${n.q}</div><p class="note">In your worksheet: ${n.w}</p>${n.links?`<ul class="links">${n.links.map(l=>`<li><a href="${l[1]}"${l[1][0]==="#"?"":" target=\"_blank\" rel=\"noopener\""}>${l[0]}${l[1][0]==="#"?"":" ↗"}</a></li>`).join('')}</ul>`:''}`};
 box.addEventListener('click',e=>{const b=e.target.closest('.node');if(b)show(b.dataset.id)});
 show('core');
 
