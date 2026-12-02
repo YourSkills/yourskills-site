@@ -57,7 +57,7 @@ section{border-bottom:1px solid var(--line)}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
 .node{position:absolute;transform:translate(-50%,-50%);border-radius:999px;border:2px solid transparent;background:var(--card);font-weight:600;font-size:14px;padding:8px 14px;box-shadow:0 4px 14px rgba(43,18,96,.15);white-space:nowrap}
 .node[aria-pressed=true]{border-color:currentColor}
-.node.core{background:var(--violet);color:#fff;font-family:Outfit;font-size:16px;padding:14px 20px}
+.node.core{background:var(--violet);color:#fff;font-family:Outfit,Inter,system-ui,sans-serif;font-size:16px;padding:14px 20px}
 .panel .tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--v2);margin-bottom:10px}
 .panel .q{border-left:4px solid var(--p);padding:8px 14px;background:var(--v2);border-radius:0 10px 10px 0;margin:12px 0}
 @media(max-width:760px){.mapgrid{grid-template-columns:1fr}.map{aspect-ratio:auto;display:flex;flex-wrap:wrap;gap:8px;padding:14px}.map svg{display:none}.node{position:static;transform:none;white-space:normal}}
@@ -68,7 +68,7 @@ section{border-bottom:1px solid var(--line)}
 .opt{display:block;width:100%;text-align:left;margin-top:8px}
 .opt.picked{border-color:var(--violet);border-width:2px}
 .fb{margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--v2)}
-.badge{font-weight:700;font-family:Outfit}
+.badge{font-weight:700;font-family:Outfit,Inter,system-ui,sans-serif}
 .meter{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--line);margin:10px 0}
 .meter span{display:block;height:100%}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -80,11 +80,11 @@ section{border-bottom:1px solid var(--line)}
 /* cards */
 .deck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
 .flip{flex:0 0 min(320px,82%);scroll-snap-align:start;perspective:1000px;height:230px;border:0;padding:0;background:none}
-.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip .in{display:block;position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
 .flip.on .in{transform:rotateY(180deg)}
-.flip .f,.flip .bk{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center;text-align:left}
-.flip .f{background:var(--violet);color:#fff;font-family:Outfit;font-size:26px;font-weight:700}
-.flip .f small{font-family:Inter;font-size:13px;font-weight:500;color:#c8b8ff;margin-top:10px}
+.flip .f,.flip .bk{-webkit-backface-visibility:hidden;position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center;text-align:left}
+.flip .f{background:var(--violet);color:#fff;font-family:Outfit,Inter,system-ui,sans-serif;font-size:26px;font-weight:700}
+.flip .f small{display:block;font-family:Inter;font-size:13px;font-weight:500;color:#c8b8ff;margin-top:10px}
 .flip .bk{background:var(--card);border:1px solid var(--line);transform:rotateY(180deg);font-size:15px}
 /* river */
 .rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}
@@ -96,7 +96,7 @@ textarea{min-height:80px}
 .river svg{position:absolute;inset:0;width:100%;height:100%}
 .stones{position:relative;padding:18px;display:grid;gap:10px}
 .stone{background:var(--card);border-radius:14px;padding:10px 14px;border-left:6px solid var(--b);box-shadow:0 3px 10px rgba(43,18,96,.1);display:flex;gap:10px;justify-content:space-between;align-items:start}
-.stone b{font-family:Outfit}.stone small{color:var(--soft);display:block}
+.stone b{font-family:Outfit,Inter,system-ui,sans-serif}.stone small{color:var(--soft);display:block}
 .stone button{min-height:32px;padding:2px 10px;font-size:13px}
 .empty{color:var(--soft);padding:30px 10px;text-align:center}
 @media(max-width:760px){.rgrid{grid-template-columns:1fr}}
@@ -104,11 +104,11 @@ textarea{min-height:80px}
 .script{display:grid;gap:10px;max-height:520px;overflow:auto;padding-right:6px}
 .line{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:10px 12px;border-radius:12px}
 .line.now{background:var(--v2)}
-.who{font-weight:700;font-family:Outfit}.who.a{color:var(--r)}.who.b{color:var(--b)}
+.who{font-weight:700;font-family:Outfit,Inter,system-ui,sans-serif}.who.a{color:var(--r)}.who.b{color:var(--b)}
 /* bridge */
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-family:Outfit;font-size:15px}
+th{font-family:Outfit,Inter,system-ui,sans-serif;font-size:15px}
 .note{font-size:13px;color:var(--soft)}
 footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.fan{max-height:220px}}
@@ -146,6 +146,7 @@ footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px}
 .callout{background:light-dark(#fff8e6,#2b2310);border-radius:14px;padding:14px 18px;margin-top:18px}
 .callout.big{padding:22px 24px}.callout p{max-width:none}
 .submit{margin-top:24px;border-color:#22A04B;border-width:2px}
+.flip .bk .bt{display:block;font:700 19px/1.2 Outfit,Inter,system-ui,sans-serif;color:light-dark(#5a2fd6,#c8b8ff);margin-bottom:8px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -613,7 +614,7 @@ const cards=[
  ["Chacha-Warmi","A living Andean practice of complementary, relational leadership."],
  ["River of Life","A personal map of the moments, people and experiences that shaped your purpose."]
 ];
-$('#deck').innerHTML=cards.map((c,i)=>`<button class="flip" aria-label="Flashcard ${i+1}: ${c[0]}. Tap to flip"><span class="in"><span class="f">${c[0]}<small>Card ${i+1} of ${cards.length} · tap to flip</small></span><span class="bk">${c[1]}</span></span></button>`).join('');
+$('#deck').innerHTML=cards.map((c,i)=>`<button class="flip" aria-label="Flashcard ${i+1}: ${c[0]}. Tap to flip"><span class="in"><span class="f">${c[0]}<small>Card ${i+1} of ${cards.length} · tap to flip</small></span><span class="bk"><b class="bt">${c[0]}</b>${c[1]}</span></span></button>`).join('');
 $('#deck').addEventListener('click',e=>{const f=e.target.closest('.flip');if(f)f.classList.toggle('on')});
 const step=d=>{const dk=$('#deck'),w=dk.querySelector('.flip').offsetWidth+16;dk.scrollBy({left:d*w,behavior:'smooth'})};
 $('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
